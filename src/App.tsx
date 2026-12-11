@@ -31,6 +31,7 @@ import { DacView } from './components/what-we-do/DacView';
 import { MemberJourneyView } from './components/what-we-do/MemberJourneyView';
 import { AadiSparshView } from './components/ourwork/AadiSparshView';
 import { YouthShivirView } from './components/ourwork/YouthShivirView';
+import { EventServicesView } from './components/eventservices/EventServicesView';
 import { VideosView } from './components/media/VideosView';
 import { SocialFeedView } from './components/media/SocialFeedView';
 
@@ -107,6 +108,7 @@ export default function App() {
         'youth-shivir',
         'videos',
         'social-feed',
+        'event-services',
       ];
       if (validPages.includes(hash)) {
         setCurrentPage(hash);
@@ -304,6 +306,8 @@ export default function App() {
         {currentPage === 'aadi-sparsh' && <AadiSparshView onNavigate={handleNavigate} />}
 
         {currentPage === 'youth-shivir' && <YouthShivirView onNavigate={handleNavigate} />}
+
+        {currentPage === 'event-services' && <EventServicesView lang={lang} onNavigate={handleNavigate} />}
 
         {currentPage === 'videos' && <VideosView lang={lang} onNavigate={handleNavigate} />}
 

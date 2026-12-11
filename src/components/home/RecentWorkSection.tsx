@@ -14,6 +14,8 @@ interface RecentWorkCard {
   line: string;
   image: string;
   imagePosition?: string;
+  /** Show the whole image (e.g. a logo) instead of cropping it. */
+  contain?: boolean;
   page: PageId;
   param?: string;
 }
@@ -24,6 +26,13 @@ const CARDS: RecentWorkCard[] = [
     line: '13 areas. 50+ apartments. 1,500+ families joined.',
     image: UPDATE_IMAGES.sevarthi,
     page: 'aadi-sparsh',
+  },
+  {
+    title: 'Guru Utsav at Shri Shantinath Jinalaya',
+    line: '36 days, 36 families: managed end to end by Jain Genius.',
+    image: UPDATE_IMAGES.guruUtsavLogo,
+    contain: true,
+    page: 'event-services',
   },
   {
     title: '3-Day Youth Shivir',
@@ -42,7 +51,7 @@ const CARDS: RecentWorkCard[] = [
   },
 ];
 
-/** Home section 2: three photo cards and a link to the videos page. */
+/** Home section 2: photo cards and a link to the videos page. */
 export const RecentWorkSection: React.FC<RecentWorkSectionProps> = ({ lang, onNavigate }) => (
   <section className="py-14 md:py-20 bg-white">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -68,7 +77,7 @@ export const RecentWorkSection: React.FC<RecentWorkSectionProps> = ({ lang, onNa
                 src={card.image}
                 alt={card.title}
                 loading="lazy"
-                className={`w-full h-full object-cover ${card.imagePosition ?? ''} group-hover:scale-[1.03] transition-transform duration-300`}
+                className={`w-full h-full ${card.contain ? 'object-contain bg-[#FBF5E8]' : 'object-cover'} ${card.imagePosition ?? ''} group-hover:scale-[1.03] transition-transform duration-300`}
               />
             </div>
             <div className="p-5">

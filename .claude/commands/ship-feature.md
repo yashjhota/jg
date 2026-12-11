@@ -2,7 +2,7 @@
 description: Commit, push, create PR, merge, and clean up after a feature is complete
 allowed-tools: Read, Bash, mcp__github__create_pull_request, mcp__github__merge_pull_request, mcp__github__delete_branch
 ---
-
+## Identify Which Account is been logged in whether yashjhota/growtick - if yashjhota then proceed with the following steps
 ## Step 1 — Identify current branch
 ```bash
 git branch --show-current

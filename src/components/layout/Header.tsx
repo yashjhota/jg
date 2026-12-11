@@ -135,11 +135,11 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </button>
 
-          {/* Desktop navigation: 7 items, 3 with dropdowns */}
+          {/* Desktop navigation: 8 items, 3 with dropdowns */}
           <nav ref={navRef} aria-label="Main navigation" className="hidden xl:flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => {
               const isActive = isNavItemActive(item, currentPage);
-              const baseClass = `px-3 py-2 rounded-md text-[14px] font-medium whitespace-nowrap transition-colors inline-flex items-center gap-1 cursor-pointer ${
+              const baseClass = `px-2.5 py-2 rounded-md text-[14px] font-medium whitespace-nowrap transition-colors inline-flex items-center gap-1 cursor-pointer ${
                 isActive ? 'text-[#D9B25A] bg-white/10' : 'text-slate-200 hover:text-white hover:bg-white/5'
               }`;
 
@@ -210,9 +210,11 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => handleNavClick('admin')}
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white border border-white/10 hover:border-white/25 cursor-pointer"
               title="Admin CMS"
+              aria-label="Admin CMS"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-[#C99A2E]" />
-              <span>Admin</span>
+              {/* Icon only below 2xl so the 8-item nav fits at 1280px */}
+              <span className="hidden 2xl:inline">Admin</span>
               {isAuthenticated && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" title="Admin active" />}
             </button>
 
@@ -230,10 +232,11 @@ export const Header: React.FC<HeaderProps> = ({
               href={memberPortalUrl}
               target="_blank"
               rel="noopener noreferrer"
+              title={t.memberLogin}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-white border border-[#C99A2E]/50 hover:border-[#C99A2E] transition-colors"
             >
               <UserCheck className="w-3.5 h-3.5 text-[#D9B25A]" />
-              <span>{t.memberLogin}</span>
+              <span className="sr-only 2xl:not-sr-only">{t.memberLogin}</span>
             </a>
 
             <button onClick={onOpenRegister} className="btn-primary !py-2 !px-4 !text-[13px]">
