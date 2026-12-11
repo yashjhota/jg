@@ -22,7 +22,9 @@ export type PageId =
   | 'youth-shivir'
   | 'videos'
   | 'social-feed'
-  | 'news-article';
+  | 'news-article'
+  // Added in the Dec 2026 site update
+  | 'event-services';
 
 /** Navigate to a page; `param` carries e.g. the article id for 'news-article'. */
 export type NavigateFn = (page: PageId, param?: string) => void;

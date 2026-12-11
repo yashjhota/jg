@@ -16,6 +16,7 @@ interface FooterProps {
 const QUICK_LINKS: { id: PageId; en: string; hi: string; small?: boolean }[] = [
   { id: 'about', en: 'About', hi: 'परिचय' },
   { id: 'aadi-sparsh', en: 'Our Work', hi: 'हमारे कार्य' },
+  { id: 'event-services', en: 'Event Services', hi: 'आयोजन सेवाएं' },
   { id: 'membership', en: 'Membership', hi: 'सदस्यता' },
   { id: 'contact', en: 'Contact', hi: 'संपर्क' },
   { id: 'walkthrough', en: '3D walkthrough', hi: '3D भ्रमण', small: true },

@@ -68,6 +68,7 @@ export const NAV_ITEMS: NavItem[] = [
       { id: 'impact', labelEn: 'Impact', labelHi: 'प्रभाव' },
     ],
   },
+  { id: 'event-services', labelEn: 'Services', labelHi: 'सेवाएं' },
   {
     id: 'gallery',
     labelEn: 'Media',

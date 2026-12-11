@@ -13,6 +13,10 @@ export const UPDATE_IMAGES = {
   police: '/images/updates/police-visit.jpg',
   girls: '/images/updates/girls-session.jpg',
   youthPresenting: '/images/updates/youth-presenting.jpg',
+  // Dec 2026: Guru Utsav (Event Services page)
+  guruUtsavLogo: '/images/updates/guru-utsav-logo.jpg',
+  guruUtsavVideo: '/videos/guru-utsav-testimonial-1.mp4',
+  guruUtsavPoster: '/videos/guru-utsav-testimonial-1.jpg',
 };
 
 const SAHEBJI = 'Param Pujya Muniraj Shri Bhuvanbhushanvijayji Maharajsaheb';
